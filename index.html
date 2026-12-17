@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冰圓屋 | Bing Yuan House — 台灣手工冰品・甜品</title>
+  <meta name="description" content="冰圓屋 (Bing Yuan House)：每日現煮手工芋圓、地瓜圓、古早味剉冰、芒果雪花冰與宇治金時抹茶冰。支援中文、English、日本語三語友善菜單。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            milk: '#FAF7F2',
+            cream: '#F2ECE4',
+            blush: '#E8D5CC',
+            sand: '#E4DAD0',
+            cocoa: '#4A403A',
+            taupe: '#6E5D55',
+            muted: '#8E7D75',
+            matcha: '#8FA086',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Zen Maru Gothic"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+            round: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #4A403A;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.is-editing [contenteditable="true"] {
+      outline: 1.5px dashed rgba(110, 93, 85, 0.45);
+      outline-offset: 4px;
+      border-radius: 8px;
+      transition: outline-color 0.2s, background-color 0.2s;
+      cursor: text;
+    }
+    body.is-editing [contenteditable="true"]:hover {
+      outline-color: #6E5D55;
+      background-color: rgba(232, 213, 204, 0.2);
+    }
+    body.is-editing [contenteditable="true"]:focus {
+      outline: 2px solid #6E5D55;
+      background-color: rgba(255, 255, 255, 0.85);
+    }
+    body:not(.is-editing) .edit-only {
+      display: none !important;
+    }
+    body:not(.editor-enabled) #top-editor-bar {
+      display: none !important;
+    }
+    .section-wrapper {
+      position: relative;
+    }
+    body.is-editing .section-wrapper:hover {
+      box-shadow: inset 0 0 0 1.5px rgba(142, 125, 117, 0.35);
+    }
+    .el-slot {
+      position: relative;
+    }
+    .lang-btn.active {
+      background-color: #6E5D55;
+      color: #FAF7F2;
+    }
+    .menu-card:hover .menu-img {
+      transform: scale(1.04);
+    }
+    #nav-drawer {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #nav-drawer.drawer-closed {
+      transform: translateX(-100%);
+    }
+    #nav-drawer.drawer-open {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body id="top" class="font-sans is-editing editor-enabled selection:bg-blush selection:text-cocoa overflow-x-hidden">
+
+  <!-- 頂部黏性編輯工具列（匯出正式版 HTML 時會被完全移除隱藏） -->
+  <div id="top-editor-bar" class="sticky top-0 z-40 bg-cocoa text-milk border-b border-taupe/40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button
+          id="mode-toggle-btn"
+          type="button"
+          data-action="toggle-mode"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-blush text-cocoa hover:bg-milk transition-all shadow-sm cursor-pointer"
+        >
+          <span id="mode-dot" class="w-2 h-2 rounded-full bg-matcha shrink-0"></span>
+          <span id="mode-label">編輯模式</span>
+        </button>
+
+        <button
+          type="button"
+          data-action="add-page"
+          class="edit-only px-3 py-1.5 rounded-full text-xs font-medium bg-taupe/90 text-milk hover:bg-taupe transition-all whitespace-nowrap cursor-pointer"
+        >
+          ＋ 新增頁面
+        </button>
+
+        <button
+          type="button"
+          data-action="add-section"
+          class="edit-only px-3 py-1.5 rounded-full text-xs font-medium bg-white/15 text-milk hover:bg-white/25 transition-all whitespace-nowrap cursor-pointer"
+        >
+          ＋ 新增區塊
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center bg-white/10 p-0.5 rounded-full" role="group" aria-label="Language switcher">
+          <button type="button" data-action="change-lang" data-lang="zh" class="lang-btn px-2.5 py-1 text-[11px] font-medium rounded-full text-milk/90 hover:text-white transition-all cursor-pointer">中文</button>
+          <button type="button" data-action="change-lang" data-lang="en" class="lang-btn px-2.5 py-1 text-[11px] font-medium rounded-full text-milk/90 hover:text-white transition-all cursor-pointer">EN</button>
+          <button type="button" data-action="change-lang" data-lang="ja" class="lang-btn px-2.5 py-1 text-[11px] font-medium rounded-full text-milk/90 hover:text-white transition-all cursor-pointer">日本語</button>
+        </div>
+
+        <button
+          type="button"
+          data-action="export-production"
+          class="px-3 py-1.5 rounded-full text-xs font-medium bg-milk text-cocoa hover:bg-blush transition-all whitespace-nowrap shadow-sm cursor-pointer"
+          title="匯出給客人瀏覽的乾淨正式版（不含編輯工具列）"
+        >
+          ⬇ 匯出正式版 HTML
+        </button>
+
+        <button
+          type="button"
+          data-action="export-editor"
+          class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/15 text-milk hover:bg-white/25 transition-all whitespace-nowrap cursor-pointer"
+          title="匯出可繼續編輯的備份檔"
+        >
+          💾 匯出編輯檔
+        </button>
+
+        <button
+          type="button"
+          data-action="open-reset-modal"
+          class="px-2.5 py-1.5 rounded-full text-[11px] text-milk/80 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap cursor-pointer"
+        >
+          重設
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 導覽列（含左側三條線漢堡選單、可編輯 Logo 圖標、桌面版頁面選單與三語切換） -->
+  <header class="bg-milk/95 backdrop-blur-md border-b border-sand/80 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- 左側三條線漢堡選單按鈕 -->
+        <button
+          type="button"
+          data-action="open-drawer"
+          aria-label="Open navigation menu"
+          class="w-10 h-10 rounded-full bg-white border border-sand flex items-center justify-center text-cocoa hover:bg-cream transition-all shrink-0 shadow-sm cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+        <!-- 可編輯的店鋪 Logo / 圖標 -->
+        <button
+          id="header-logo-btn"
+          type="button"
+          data-action="open-logo-modal"
+          class="relative w-10 h-10 sm:w-11 sm:h-11 bg-white border border-blush flex items-center justify-center text-taupe shadow-sm shrink-0 overflow-hidden cursor-pointer transition-all"
+          title="點擊更換店鋪圖標"
+        >
+          <span id="header-logo-content" class="w-full h-full flex items-center justify-center"></span>
+          <span class="edit-only absolute inset-0 bg-cocoa/35 text-white text-[9px] font-medium flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">編輯</span>
+        </button>
+
+        <!-- 店名與副標 -->
+        <div class="flex flex-col leading-tight min-w-0">
+          <span id="nav-brand-name" class="font-serif text-lg sm:text-xl font-bold tracking-wider text-cocoa truncate" data-store-edit="brandName">冰圓屋</span>
+          <span id="nav-brand-sub" class="text-[10px] tracking-widest text-muted truncate" data-store-edit="brandSub">台灣手工冰品・甜品</span>
+        </div>
+      </div>
+
+      <!-- 桌面版頁面導覽連結 -->
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-6 text-sm font-medium text-taupe overflow-x-auto"></nav>
+
+      <!-- 正式版右上角三語切換（編輯模式下隱藏，避免與頂部工具列重複） -->
+      <div class="prod-lang-wrap flex items-center bg-cream p-0.5 rounded-full border border-sand shrink-0">
+        <button type="button" data-action="change-lang" data-lang="zh" class="lang-btn px-2.5 py-1 text-[11px] font-medium rounded-full text-taupe hover:text-cocoa transition-all cursor-pointer">中文</button>
+        <button type="button" data-action="change-lang" data-lang="en" class="lang-btn px-2.5 py-1 text-[11px] font-medium rounded-full text-taupe hover:text-cocoa transition-all cursor-pointer">EN</button>
+        <button type="button" data-action="change-lang" data-lang="ja" class="lang-btn px-2.5 py-1 text-[11px] font-medium rounded-full text-taupe hover:text-cocoa transition-all cursor-pointer">日本語</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 左側滑出式頁面導覽抽屜 (Drawer) -->
+  <div id="drawer-backdrop" data-action="close-drawer" class="fixed inset-0 z-50 bg-cocoa/40 backdrop-blur-[1px] hidden pointer-events-none"></div>
+  <aside id="nav-drawer" class="drawer-closed fixed top-0 left-0 bottom-0 z-[55] w-[82vw] max-w-xs bg-milk border-r border-sand shadow-2xl flex flex-col">
+    <div class="px-5 py-4 border-b border-sand flex items-center justify-between bg-white">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif text-base font-bold text-cocoa" id="drawer-title">頁面導覽</span>
+      </div>
+      <button type="button" data-action="close-drawer" class="w-8 h-8 rounded-full bg-cream text-taupe hover:bg-blush/50 flex items-center justify-center text-sm cursor-pointer">✕</button>
+    </div>
+
+    <div id="drawer-pages-list" class="flex-1 overflow-y-auto p-4 space-y-2"></div>
+
+    <div class="edit-only p-4 border-t border-sand bg-white">
+      <button type="button" data-action="add-page" class="w-full py-2.5 px-4 rounded-2xl bg-taupe text-milk text-xs font-medium hover:bg-cocoa transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+        <span>＋ 新增頁面</span>
+      </button>
+    </div>
+
+    <div class="p-4 border-t border-sand/60 bg-cream/40">
+      <div class="flex items-center justify-center gap-1 bg-white p-1 rounded-full border border-sand">
+        <button type="button" data-action="change-lang" data-lang="zh" class="lang-btn flex-1 py-1.5 text-xs font-medium rounded-full text-taupe transition-all cursor-pointer">中文</button>
+        <button type="button" data-action="change-lang" data-lang="en" class="lang-btn flex-1 py-1.5 text-xs font-medium rounded-full text-taupe transition-all cursor-pointer">EN</button>
+        <button type="button" data-action="change-lang" data-lang="ja" class="lang-btn flex-1 py-1.5 text-xs font-medium rounded-full text-taupe transition-all cursor-pointer">日本語</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 主內容區塊容器 -->
+  <main id="page-sections" class="min-h-[60vh]"></main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-milk border-t border-sand py-10 text-center px-4">
+    <div class="max-w-6xl mx-auto space-y-1.5">
+      <p id="footer-brand-name" class="font-serif text-base font-bold text-cocoa tracking-wider" data-store-edit="brandName">冰圓屋</p>
+      <p id="footer-copy" class="text-xs text-muted" data-store-edit="footerCopy">© 2026 冰圓屋 Bing Yuan House. 版權所有。</p>
+    </div>
+  </footer>
+
+  <!-- 共用彈窗背景 -->
+  <div id="modal-backdrop" data-action="close-modals" class="fixed inset-0 z-50 bg-cocoa/40 backdrop-blur-[1px] hidden pointer-events-none"></div>
+
+  <!-- 店鋪 Logo / 圖標編輯視窗 -->
+  <div id="logo-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[60] w-[92vw] max-w-md bg-white rounded-3xl border border-sand shadow-2xl p-5 space-y-4 hidden pointer-events-none">
+    <div class="flex items-center justify-between">
+      <h3 class="font-serif text-base font-bold text-cocoa">編輯店名旁圖標 / Logo</h3>
+      <button type="button" data-action="close-modals" class="w-7 h-7 rounded-full bg-cream text-taupe hover:bg-blush/50 flex items-center justify-center text-xs cursor-pointer">✕</button>
+    </div>
+    <div class="space-y-1.5">
+      <label class="text-xs font-medium text-taupe">方式一：輸入 Emoji 或短文字</label>
+      <div class="flex gap-2">
+        <input id="modal-logo-emoji" type="text" maxlength="4" placeholder="例如：🍧、🍨、冰" class="flex-1 px-3 py-2 rounded-xl bg-cream/60 border border-sand text-sm focus:outline-none focus:border-taupe" />
+        <button type="button" data-action="apply-logo-emoji" class="px-3.5 py-2 rounded-xl bg-taupe text-milk text-xs font-medium hover:bg-cocoa shrink-0 cursor-pointer">套用</button>
+      </div>
+    </div>
+    <div class="space-y-1.5">
+      <label class="text-xs font-medium text-taupe">方式二：貼上圖片網址 (URL)</label>
+      <div class="flex gap-2">
+        <input id="modal-logo-url" type="url" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl bg-cream/60 border border-sand text-xs focus:outline-none focus:border-taupe" />
+        <button type="button" data-action="apply-logo-url" class="px-3.5 py-2 rounded-xl bg-taupe text-milk text-xs font-medium hover:bg-cocoa shrink-0 cursor-pointer">套用</button>
+      </div>
+    </div>
+    <div class="space-y-1.5">
+      <label class="text-xs font-medium text-taupe">方式三：從電腦／手機上傳 Logo 圖片</label>
+      <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-dashed border-taupe/50 bg-cream/30 text-xs text-taupe hover:bg-cream cursor-pointer transition-all">
+        <span>📁 選擇圖片檔案</span>
+        <input id="modal-logo-file" type="file" accept="image/*" class="hidden" />
+      </label>
+    </div>
+    <div class="pt-2 border-t border-sand/70">
+      <label class="block">
+        <span class="text-xs font-medium text-taupe">圖標外框形狀</span>
+        <select id="modal-logo-shape" data-action-change="logo-shape" class="mt-1 w-full px-3 py-2 rounded-xl bg-cream/60 border border-sand text-xs">
+          <option value="rounded-full">圓形</option>
+          <option value="rounded-xl">圓角</option>
+          <option value="rounded-none">直角</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <!-- 圖片設定視窗 -->
+  <div id="img-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[60] w-[92vw] max-w-md bg-white rounded-3xl border border-sand shadow-2xl p-5 space-y-4 hidden pointer-events-none">
+    <div class="flex items-center justify-between">
+      <h3 class="font-serif text-base font-bold text-cocoa">更換圖片與調整外觀</h3>
+      <button type="button" data-action="close-modals" class="w-7 h-7 rounded-full bg-cream text-taupe hover:bg-blush/50 flex items-center justify-center text-xs cursor-pointer">✕</button>
+    </div>
+    <div class="space-y-1.5">
+      <label class="text-xs font-medium text-taupe">貼上圖片網址 (URL)</label>
+      <div class="flex gap-2">
+        <input id="modal-img-url" type="url" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl bg-cream/60 border border-sand text-xs focus:outline-none focus:border-taupe" />
+        <button type="button" data-action="apply-img-url" class="px-3.5 py-2 rounded-xl bg-taupe text-milk text-xs font-medium hover:bg-cocoa shrink-0 cursor-pointer">套用</button>
+      </div>
+    </div>
+    <div class="space-y-1.5">
+      <label class="text-xs font-medium text-taupe">或從電腦／手機上傳圖片</label>
+      <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-dashed border-taupe/50 bg-cream/30 text-xs text-taupe hover:bg-cream cursor-pointer transition-all">
+        <span>📁 選擇圖片檔案</span>
+        <input id="modal-img-file" type="file" accept="image/*" class="hidden" />
+      </label>
+    </div>
+    <div class="space-y-1.5">
+      <p class="text-xs font-medium text-taupe">一鍵套用內建冰品圖</p>
+      <div id="modal-presets" class="grid grid-cols-4 gap-2"></div>
+    </div>
+    <div id="modal-style-controls" class="grid grid-cols-2 gap-3 pt-2 border-t border-sand/70">
+      <label class="block">
+        <span class="text-[11px] font-medium text-taupe">圖片形狀</span>
+        <select id="modal-img-radius" data-action-change="img-style" data-prop="imgRadius" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-cream/60 border border-sand text-xs">
+          <option value="circle">圓形 (1:1)</option>
+          <option value="2xl">大圓角</option>
+          <option value="lg">小圓角</option>
+          <option value="none">直角</option>
+        </select>
+      </label>
+      <label class="block">
+        <span class="text-[11px] font-medium text-taupe">圖片比例</span>
+        <select id="modal-img-aspect" data-action-change="img-style" data-prop="imgAspect" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-cream/60 border border-sand text-xs">
+          <option value="16:9">16:9 橫幅</option>
+          <option value="4:3">4:3 標準</option>
+          <option value="1:1">1:1 正方形</option>
+          <option value="3:4">3:4 直式</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <!-- 新增格子選擇視窗 -->
+  <div id="add-el-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[60] w-[90vw] max-w-sm bg-white rounded-3xl border border-sand shadow-2xl p-5 space-y-4 hidden pointer-events-none">
+    <div class="flex items-center justify-between">
+      <h3 class="font-serif text-base font-bold text-cocoa">選擇要新增的格子</h3>
+      <button type="button" data-action="close-modals" class="w-7 h-7 rounded-full bg-cream text-taupe hover:bg-blush/50 flex items-center justify-center text-xs cursor-pointer">✕</button>
+    </div>
+    <div class="grid grid-cols-1 gap-2">
+      <button type="button" data-action="confirm-add-el" data-el-type="badge" class="flex items-center gap-3 p-3 rounded-2xl bg-cream/60 hover:bg-blush/40 border border-sand text-left transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-full bg-white border border-sand flex items-center justify-center text-sm shrink-0">🏷</span>
+        <div><p class="text-sm font-bold text-cocoa">小標籤</p><p class="text-[11px] text-muted">例如：季節限定、每日現煮、活動公告</p></div>
+      </button>
+      <button type="button" data-action="confirm-add-el" data-el-type="heading" class="flex items-center gap-3 p-3 rounded-2xl bg-cream/60 hover:bg-blush/40 border border-sand text-left transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-full bg-white border border-sand flex items-center justify-center font-serif font-bold text-sm shrink-0">H</span>
+        <div><p class="text-sm font-bold text-cocoa">標題</p><p class="text-[11px] text-muted">醒目的大字襯線標題</p></div>
+      </button>
+      <button type="button" data-action="confirm-add-el" data-el-type="text" class="flex items-center gap-3 p-3 rounded-2xl bg-cream/60 hover:bg-blush/40 border border-sand text-left transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-full bg-white border border-sand flex items-center justify-center text-sm shrink-0">¶</span>
+        <div><p class="text-sm font-bold text-cocoa">內文</p><p class="text-[11px] text-muted">適合放口味介紹、品牌故事或注意事項</p></div>
+      </button>
+      <button type="button" data-action="confirm-add-el" data-el-type="button" class="flex items-center gap-3 p-3 rounded-2xl bg-cream/60 hover:bg-blush/40 border border-sand text-left transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-full bg-white border border-sand flex items-center justify-center text-sm shrink-0">🔘</span>
+        <div><p class="text-sm font-bold text-cocoa">按鈕</p><p class="text-[11px] text-muted">跳轉頁面、區塊錨點或外部連結</p></div>
+      </button>
+      <button type="button" data-action="confirm-add-el" data-el-type="image" class="flex items-center gap-3 p-3 rounded-2xl bg-cream/60 hover:bg-blush/40 border border-sand text-left transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-full bg-white border border-sand flex items-center justify-center text-sm shrink-0">📷</span>
+        <div><p class="text-sm font-bold text-cocoa">圖片</p><p class="text-[11px] text-muted">額外插入一張冰品、店內環境或海報照片</p></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- 按鈕連結設定視窗（支援跳轉頁面 / 本頁區塊錨點 / 外部網址） -->
+  <div id="link-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[60] w-[92vw] max-w-md bg-white rounded-3xl border border-sand shadow-2xl p-5 space-y-4 hidden pointer-events-none">
+    <div class="flex items-center justify-between">
+      <h3 class="font-serif text-base font-bold text-cocoa">🔗 設定按鈕連結與文字</h3>
+      <button type="button" data-action="close-modals" class="w-7 h-7 rounded-full bg-cream text-taupe hover:bg-blush/50 flex items-center justify-center text-xs cursor-pointer">✕</button>
+    </div>
+    <div class="space-y-1.5">
+      <label class="text-xs font-medium text-taupe">按鈕文字（目前語言）</label>
+      <input id="modal-btn-text" type="text" placeholder="例如：查看招牌菜單" class="w-full px-3 py-2 rounded-xl bg-cream/60 border border-sand text-xs focus:outline-none focus:border-taupe" />
+    </div>
+    <div class="space-y-1.5">
+      <label class="text-xs font-medium text-taupe">連結目標 (href)</label>
+      <input id="modal-btn-href" type="text" placeholder="page:menu、#sec-hero 或 https://..." class="w-full px-3 py-2 rounded-xl bg-cream/60 border border-sand text-xs focus:outline-none focus:border-taupe" />
+    </div>
+    <div class="space-y-1.5">
+      <p class="text-[11px] font-medium text-taupe">快速跳轉到其他頁面：</p>
+      <div id="modal-quick-pages" class="flex flex-wrap gap-1.5"></div>
+    </div>
+    <div class="space-y-1.5">
+      <p class="text-[11px] font-medium text-taupe">快速跳轉到本頁區塊錨點：</p>
+      <div id="modal-quick-hrefs" class="flex flex-wrap gap-1.5"></div>
+    </div>
+    <label class="flex items-center gap-2 text-xs text-cocoa cursor-pointer select-none">
+      <input id="modal-btn-newtab" type="checkbox" class="rounded border-sand text-taupe focus:ring-taupe" />
+      <span>在新分頁開啟（僅外部網址有效）</span>
+    </label>
+    <div class="flex justify-end gap-2 pt-2 border-t border-sand/70">
+      <button type="button" data-action="close-modals" class="px-4 py-2 rounded-full bg-cream text-taupe text-xs font-medium hover:bg-sand/50 cursor-pointer">取消</button>
+      <button type="button" data-action="save-link" class="px-5 py-2 rounded-full bg-taupe text-milk text-xs font-medium hover:bg-cocoa shadow-sm cursor-pointer">儲存</button>
+    </div>
+  </div>
+
+  <!-- 區塊錨點 ID 設定視窗 -->
+  <div id="anchor-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[60] w-[92vw] max-w-sm bg-white rounded-3xl border border-sand shadow-2xl p-5 space-y-4 hidden pointer-events-none">
+    <div class="flex items-center justify-between">
+      <h3 class="font-serif text-base font-bold text-cocoa"># 設定區塊錨點 ID</h3>
+      <button type="button" data-action="close-modals" class="w-7 h-7 rounded-full bg-cream text-taupe hover:bg-blush/50 flex items-center justify-center text-xs cursor-pointer">✕</button>
+    </div>
+    <div class="space-y-1.5">
+      <label class="text-xs font-medium text-taupe">輸入小寫英文、數字或連字號 (-)</label>
+      <div class="flex items-center gap-1.5">
+        <span class="text-sm font-bold text-muted pl-1">#</span>
+        <input id="modal-anchor-input" type="text" placeholder="例如：sec-winter" class="flex-1 px-3 py-2 rounded-xl bg-cream/60 border border-sand text-xs focus:outline-none focus:border-taupe" />
+      </div>
+      <p id="modal-anchor-error" class="text-[11px] text-rose-500 hidden"></p>
+      <p class="text-[11px] text-muted leading-relaxed">修改後，本頁原本指向舊 ID 的按鈕連結也會自動同步更新。</p>
+    </div>
+    <div class="flex justify-end gap-2 pt-2 border-t border-sand/70">
+      <button type="button" data-action="close-modals" class="px-4 py-2 rounded-full bg-cream text-taupe text-xs font-medium hover:bg-sand/50 cursor-pointer">取消</button>
+      <button type="button" data-action="save-anchor" class="px-5 py-2 rounded-full bg-taupe text-milk text-xs font-medium hover:bg-cocoa shadow-sm cursor-pointer">儲存錨點</button>
+    </div>
+  </div>
+
+  <!-- 重設確認視窗 -->
+  <div id="reset-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[60] w-[90vw] max-w-sm bg-white rounded-3xl border border-sand shadow-2xl p-5 space-y-4 hidden pointer-events-none">
+    <h3 class="font-serif text-base font-bold text-cocoa">確定要重設網頁嗎？</h3>
+    <p class="text-xs text-taupe leading-relaxed">所有您修改過的頁面、Logo、文字、圖片與菜單將會還原為預設範本。</p>
+    <div class="flex justify-end gap-2 pt-2">
+      <button type="button" data-action="close-modals" class="px-4 py-2 rounded-full bg-cream text-taupe text-xs font-medium hover:bg-sand/50 cursor-pointer">取消</button>
+      <button type="button" data-action="confirm-reset" class="px-5 py-2 rounded-full bg-rose-500 text-white text-xs font-medium hover:bg-rose-600 shadow-sm cursor-pointer">確定重設</button>
+    </div>
+  </div>
+
+  <!-- 輕量提示訊息 -->
+  <div id="toast-msg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] px-5 py-2.5 rounded-full bg-cocoa text-milk text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script id="app-main-script">
+    const IS_EDITOR_ENABLED = true;
+
+    const DEFAULT_STATE = {
+      logo: {
+        type: 'emoji', // 'emoji' | 'image'
+        value: '🍧',
+        shape: 'rounded-full'
+      },
+      store: {
+        brandName: { zh: '冰圓屋', en: 'Bing Yuan House', ja: '冰圓屋' },
+        brandSub: { zh: '台灣手工冰品・甜品', en: 'Taiwanese Desserts', ja: '台湾手作りかき氷・甘味処' },
+        hours: {
+          zh: '13:00 – 21:00（週二公休）',
+          en: '13:00 – 21:00 (Closed Tuesdays)',
+          ja: '13:00 – 21:00（火曜定休）'
+        },
+        address: {
+          zh: '高雄市三民區建工路 123 號',
+          en: 'No. 123, Jiangong Rd., Sanmin Dist., Kaohsiung',
+          ja: '高雄市三民區建工路 123 號'
+        },
+        phone: '07-123-4567',
+        mapLink: 'https://maps.google.com/?q=高雄市三民區建工路',
+        igLink: 'https://instagram.com',
+        fbLink: 'https://facebook.com',
+        footerCopy: {
+          zh: '© 2026 冰圓屋 Bing Yuan House. 版權所有。',
+          en: '© 2026 Bing Yuan House. All rights reserved.',
+          ja: '© 2026 冰圓屋 Bing Yuan House. All rights reserved.'
+        }
+      },
+      ui: {
+        zh: {
+          drawerTitle: '頁面導覽',
+          labelHours: '營業時間',
+          labelAddress: '店鋪地址',
+          labelPhone: '聯絡電話',
+          btnMap: '在 Google 地圖開啟',
+          addMenuText: '＋ 新增菜單品項',
+          editImgBtn: '更換圖片',
+          addElBtn: '＋ 新增格子'
+        },
+        en: {
+          drawerTitle: 'Pages',
+          labelHours: 'Opening Hours',
+          labelAddress: 'Address',
+          labelPhone: 'Phone',
+          btnMap: 'Open in Google Maps',
+          addMenuText: '＋ Add Menu Item',
+          editImgBtn: 'Change Image',
+          addElBtn: '＋ Add Block'
+        },
+        ja: {
+          drawerTitle: 'ページ一覧',
+          labelHours: '営業時間',
+          labelAddress: '住所',
+          labelPhone: '電話番号',
+          btnMap: 'Googleマップで見る',
+          addMenuText: '＋ メニューを追加',
+          editImgBtn: '画像を変更',
+          addElBtn: '＋ 枠を追加'
+        }
+      },
+      pages: [
+        {
+          id: 'home',
+          name: { zh: '首頁', en: 'Home', ja: 'ホーム' },
+          sections: [
+            {
+              id: 'sec-hero',
+              type: 'hero',
+              visible: true,
+              layoutMode: 'image-right',
+              textAlign: 'left',
+              imgRadius: '2xl',
+              imgAspect: '4:3',
+              image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=80',
+              elements: [
+                { id: 'el_hero_badge', type: 'badge', shape: 'circle', text: { zh: '每日現煮・古早味手工配料', en: 'Freshly Cooked Daily', ja: '毎日手作り・台湾伝統トッピング' } },
+                { id: 'el_hero_h1', type: 'heading', shape: '2xl', text: { zh: '一碗溫潤清甜，藏著四季的日常風味。', en: 'A gentle bowl of sweetness, crafted for every season.', ja: 'やさしく澄んだ甘さで、四季を味わうひとときを。' } },
+                { id: 'el_hero_p', type: 'text', shape: '2xl', text: { zh: '在忙碌的午後，來一碗現削的細緻剉冰、滑順豆花，或冬日裡暖手的燒仙草。直接點擊左上角三條線即可切換或新增頁面！', en: 'Take a slow afternoon pause with finely shaved ice, silky tofu pudding, or warm grass jelly. Click the menu icon at top-left to switch or add pages!', ja: '午後のひと休みに、ふわふわのかき氷やなめらかな豆花はいかがですか。左上のメニューからページを切り替え・追加できます！' } },
+                { id: 'el_hero_btn', type: 'button', href: 'page:menu', openInNewTab: false, shape: 'circle', text: { zh: '查看招牌菜單', en: 'View Menu', ja: 'メニューを見る' } }
+              ]
+            },
+            {
+              id: 'sec-story',
+              type: 'story',
+              visible: true,
+              layoutMode: 'image-left',
+              textAlign: 'left',
+              imgRadius: '2xl',
+              imgAspect: '4:3',
+              image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=80',
+              elements: [
+                { id: 'el_story_h1', type: 'heading', shape: '2xl', text: { zh: '簡單、天然，每日清晨慢火熬煮', en: 'Simple, Natural & Simmered Fresh Every Morning', ja: 'シンプルで自然、毎朝じっくり仕込む味' } },
+                { id: 'el_story_p', type: 'text', shape: '2xl', text: { zh: '嚴選大甲芋頭、萬丹紅豆與當季愛文芒果，保留食材最原本的香氣。沒有多餘的人工香精，只有記憶裡那碗讓人放鬆的古早味冰品與甜湯。', en: 'Selected Dajia taro, Wandan red beans, and fresh seasonal mango. No artificial flavorings—just pure, comforting Taiwanese sweetness crafted with care.', ja: '厳選したタロイモや台湾産あずき、旬のマンゴーを使用。余計なものは加えず、素材本来のやさしい香りとモチモチ食感をお届けします。' } }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'menu',
+          name: { zh: '招牌菜單', en: 'Menu', ja: 'メニュー' },
+          sections: [
+            {
+              id: 'sec-menu',
+              type: 'menu',
+              visible: true,
+              layoutMode: 'grid-3',
+              textAlign: 'center',
+              imgRadius: '2xl',
+              imgAspect: '4:3',
+              image: '',
+              content: {
+                badge: { zh: '招牌菜單', en: 'OUR MENU', ja: 'メニュー' },
+                title: { zh: '招牌冰品與暖心甜湯', en: 'Signature Ice & Sweet Soups', ja: '看板かき氷・温スイーツ' },
+                subtitle: {
+                  zh: '※ 價格為新台幣 (NT$)，可直接點擊品名、說明與價格修改。',
+                  en: '※ Prices are in TWD (NT$). Click any card to edit directly.',
+                  ja: '※ 価格は台湾元（NT$）です。カードをクリックして直接編集できます。'
+                }
+              }
+            }
+          ]
+        },
+        {
+          id: 'about',
+          name: { zh: '關於我們與交通', en: 'About & Info', ja: '店舗情報' },
+          sections: [
+            {
+              id: 'sec-info',
+              type: 'info',
+              visible: true,
+              layoutMode: 'image-right',
+              textAlign: 'left',
+              imgRadius: '2xl',
+              imgAspect: '4:3',
+              image: '',
+              content: {
+                badge: { zh: '店鋪資訊', en: 'VISIT US', ja: '店舗情報' },
+                title: { zh: '店鋪資訊與交通', en: 'Location & Opening Hours', ja: '店舗情報・アクセス' },
+                subtitle: {
+                  zh: '無論是散步途中想吃碗冰，或下班後想喝碗熱甜湯，我們都為您留好位子。',
+                  en: 'Whether strolling by for shaved ice or craving warm soup after work, a seat is always waiting for you.',
+                  ja: '街歩きの休憩にかき氷を、寒い日には温かい甘味を。いつでもお気軽にお立ち寄りください。'
+                }
+              }
+            }
+          ]
+        }
+      ],
+      menuItems: [
+        {
+          id: 1,
+          price: '160',
+          image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=800&q=80',
+          name: { zh: '招牌奶蓋芒果雪花冰', en: 'Signature Cream Mango Snow Ice', ja: '特製チーズフォームマンゴー雪花氷' },
+          desc: {
+            zh: '當季香甜愛文芒果鋪滿細雪冰，淋上綿密鹹甜奶蓋。',
+            en: 'Fresh seasonal mango over silky snow ice topped with velvety cheese cream.',
+            ja: '旬の完熟マンゴーと濃厚チーズフォームが溶け合う看板かき氷。'
+          }
+        },
+        {
+          id: 2,
+          price: '80',
+          image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80',
+          name: { zh: '手作綜合芋圓剉冰', en: 'Handmade Taro Ball Shaved Ice', ja: '手作り総合芋圓かき氷' },
+          desc: {
+            zh: '手工芋圓、地瓜圓、蜜紅豆與粉粿，淋上慢火手炒黑糖水。',
+            en: 'Handmade taro balls, sweet potato balls, red beans & jelly with brown sugar syrup.',
+            ja: '手作り芋圓・地瓜圓・小豆・粉粿に、香ばしい黒糖シロップをたっぷり。'
+          }
+        },
+        {
+          id: 3,
+          price: '120',
+          image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
+          name: { zh: '宇治金時抹茶冰', en: 'Uji Matcha Azuki Ice', ja: '抹茶あずき氷' },
+          desc: {
+            zh: '微苦回甘宇治抹茶淋醬，搭配綿密蜜紅豆與白玉。',
+            en: 'Rich Uji matcha syrup paired with sweet red beans and mochi.',
+            ja: 'ほろ苦い宇治抹茶シロップに、やさしい甘さの小豆と白玉を添えて。'
+          }
+        },
+        {
+          id: 4,
+          price: '65',
+          image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+          name: { zh: '冬日暖心燒仙草', en: 'Warm Herbal Grass Jelly Soup', ja: '温か仙草ゼリースープ' },
+          desc: {
+            zh: '溫潤回甘的現煮仙草，搭配花生、紅豆與軟 Q 芋圓。',
+            en: 'Warm aromatic grass jelly served with peanuts, red beans & chewy taro balls.',
+            ja: 'ほっと温まる手作り仙草スープに、ピーナッツや小豆、芋圓を添えて。'
+          }
+        }
+      ]
+    };
+
+    const STORAGE_KEY = 'bingyuanwu_multipage_v1';
+    const LANG_KEY = 'bingyuanwu_multipage_lang_v1';
+
+    const IMAGE_PRESETS = [
+      { label: '招牌冰品', url: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=80' },
+      { label: '綜合剉冰', url: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=80' },
+      { label: '芒果雪花', url: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=1000&q=80' },
+      { label: '暖心甜湯', url: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80' }
+    ];
+
+    let state = loadState();
+    let currentLang = readLang();
+    let currentPageId = (state.pages && state.pages[0]) ? state.pages[0].id : 'home';
+    let isEditing = IS_EDITOR_ENABLED;
+    let activeImgTarget = null;
+    let addElTargetSectionId = null;
+    let activeLinkTarget = null;
+    let activeAnchorSectionId = null;
+
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function readLang() {
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved === 'zh' || saved === 'en' || saved === 'ja') return saved;
+      } catch (e) {}
+      return 'zh';
+    }
+
+    function loadState() {
+      if (!IS_EDITOR_ENABLED) {
+        return clone(DEFAULT_STATE);
+      }
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.pages && parsed.pages.length && parsed.store && parsed.menuItems) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return clone(DEFAULT_STATE);
+    }
+
+    function saveState() {
+      if (!IS_EDITOR_ENABLED) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getCurrentPage() {
+      let page = state.pages.find(function (p) { return p.id === currentPageId; });
+      if (!page) {
+        page = state.pages[0];
+        currentPageId = page.id;
+      }
+      return page;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function () {
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function ceAttr() {
+      return isEditing ? 'contenteditable="true" spellcheck="false"' : 'contenteditable="false"';
+    }
+
+    function getAlignClass(align) {
+      if (align === 'center') return 'text-center items-center';
+      if (align === 'right') return 'text-right items-end';
+      return 'text-left items-start';
+    }
+
+    function getJustifyClass(align) {
+      if (align === 'center') return 'justify-center';
+      if (align === 'right') return 'justify-end';
+      return 'justify-start';
+    }
+
+    function getRadiusClass(shape) {
+      if (shape === 'none') return 'rounded-none';
+      if (shape === 'lg') return 'rounded-lg';
+      if (shape === 'circle') return 'rounded-full';
+      return 'rounded-2xl';
+    }
+
+    function getAspectClass(aspect) {
+      if (aspect === '16:9') return 'aspect-video';
+      if (aspect === '1:1') return 'aspect-square';
+      if (aspect === '3:4') return 'aspect-[3/4]';
+      return 'aspect-[4/3]';
+    }
+
+    function getShapeOptions(current) {
+      const val = current || '2xl';
+      return (
+        '<option value="circle"' + (val === 'circle' ? ' selected' : '') + '>圓形</option>' +
+        '<option value="2xl"' + (val === '2xl' ? ' selected' : '') + '>大圓角</option>' +
+        '<option value="lg"' + (val === 'lg' ? ' selected' : '') + '>小圓角</option>' +
+        '<option value="none"' + (val === 'none' ? ' selected' : '') + '>直角</option>'
+      );
+    }
+
+    function getTypeLabel(t) {
+      const map = { hero: 'Hero', story: '品牌故事', menu: '招牌菜單', info: '店鋪資訊', custom: '自訂區塊' };
+      return map[t] || '區塊';
+    }
+
+    function getElementTypeName(t) {
+      const map = { badge: '小標籤', heading: '標題', text: '內文', button: '按鈕', image: '圖片' };
+      return map[t] || '格子';
+    }
+
+    function getSectionDisplayLabel(s) {
+      if (s.content && s.content.title && s.content.title[currentLang]) return s.content.title[currentLang];
+      if (s.elements) {
+        const h = s.elements.find(function (el) { return el.type === 'heading'; });
+        if (h && h.text && h.text[currentLang]) {
+          const t = h.text[currentLang].trim();
+          return t.length > 10 ? t.slice(0, 10) + '…' : t;
+        }
+      }
+      return getTypeLabel(s.type);
+    }
+
+    function sanitizeAnchorSlug(raw) {
+      return String(raw || '').trim().toLowerCase().replace(/^#+/, '').replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    function blurActiveElement() {
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+    }
+
+    function openDrawer() {
+      blurActiveElement();
+      const bd = document.getElementById('drawer-backdrop');
+      const dr = document.getElementById('nav-drawer');
+      if (bd) bd.classList.remove('hidden', 'pointer-events-none');
+      if (dr) {
+        dr.classList.remove('drawer-closed');
+        dr.classList.add('drawer-open');
+      }
+    }
+
+    function closeDrawer() {
+      const bd = document.getElementById('drawer-backdrop');
+      const dr = document.getElementById('nav-drawer');
+      if (bd) bd.classList.add('hidden', 'pointer-events-none');
+      if (dr) {
+        dr.classList.remove('drawer-open');
+        dr.classList.add('drawer-closed');
+      }
+    }
+
+    function closeAllModals() {
+      const backdrop = document.getElementById('modal-backdrop');
+      if (backdrop) backdrop.classList.add('hidden', 'pointer-events-none');
+      ['logo-modal', 'img-modal', 'add-el-modal', 'link-modal', 'anchor-modal', 'reset-modal'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden', 'pointer-events-none');
+      });
+      activeImgTarget = null;
+      addElTargetSectionId = null;
+      activeLinkTarget = null;
+      activeAnchorSectionId = null;
+      const errEl = document.getElementById('modal-anchor-error');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+    }
+
+    function openModal(modalId) {
+      blurActiveElement();
+      closeDrawer();
+      closeAllModals();
+      const backdrop = document.getElementById('modal-backdrop');
+      if (backdrop) backdrop.classList.remove('hidden', 'pointer-events-none');
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.remove('hidden', 'pointer-events-none');
+    }
+
+    function switchPage(pageId) {
+      const target = state.pages.find(function (p) { return p.id === pageId; });
+      if (!target) return;
+      currentPageId = target.id;
+      closeDrawer();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleEditMode() {
+      if (!IS_EDITOR_ENABLED) return;
+      isEditing = !isEditing;
+      document.body.classList.toggle('is-editing', isEditing);
+      document.getElementById('mode-label').textContent = isEditing ? '編輯模式' : '預覽模式';
+      document.getElementById('mode-dot').className = isEditing
+        ? 'w-2 h-2 rounded-full bg-matcha shrink-0'
+        : 'w-2 h-2 rounded-full bg-muted shrink-0';
+      renderAll();
+    }
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      renderAll();
+    }
+
+    function renderLogo() {
+      const btn = document.getElementById('header-logo-btn');
+      const content = document.getElementById('header-logo-content');
+      if (!btn || !content) return;
+      const logo = state.logo || { type: 'emoji', value: '🍧', shape: 'rounded-full' };
+      btn.className = 'relative w-10 h-10 sm:w-11 sm:h-11 bg-white border border-blush flex items-center justify-center text-taupe shadow-sm shrink-0 overflow-hidden transition-all ' + (logo.shape || 'rounded-full') + (isEditing ? ' cursor-pointer' : ' cursor-default');
+      if (logo.type === 'image' && logo.value) {
+        content.innerHTML = '<img src="' + escapeHtml(logo.value) + '" alt="Logo" class="w-full h-full object-cover" />';
+      } else {
+        content.innerHTML = '<span class="text-xl leading-none">' + escapeHtml(logo.value || '🍧') + '</span>';
+      }
+    }
+
+    function renderAll() {
+      const lang = currentLang;
+      const store = state.store;
+      const ui = state.ui[lang] || state.ui.zh;
+      const page = getCurrentPage();
+
+      // 控制正式版右上角語言切換顯示
+      document.querySelectorAll('.prod-lang-wrap').forEach(function (w) {
+        if (IS_EDITOR_ENABLED) w.classList.add('hidden');
+        else w.classList.remove('hidden');
+      });
+
+      renderLogo();
+
+      document.querySelectorAll('[data-store-edit]').forEach(function (el) {
+        const key = el.getAttribute('data-store-edit');
+        el.textContent = (store[key] && typeof store[key] === 'object') ? (store[key][lang] || '') : (store[key] || '');
+        el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+        el.onblur = function () {
+          const val = el.textContent.trim();
+          if (typeof store[key] === 'object') store[key][currentLang] = val;
+          else store[key] = val;
+          saveState();
+          document.querySelectorAll('[data-store-edit="' + key + '"]').forEach(function (other) {
+            if (other !== el) other.textContent = val;
+          });
+        };
+      });
+
+      // 桌面版導覽列
+      document.getElementById('desktop-nav').innerHTML = state.pages.map(function (p) {
+        const isActive = p.id === page.id;
+        return '<button type="button" data-action="switch-page" data-page-id="' + escapeHtml(p.id) + '" class="whitespace-nowrap transition-colors cursor-pointer ' + (isActive ? 'text-cocoa font-bold border-b-2 border-taupe pb-0.5' : 'text-taupe hover:text-cocoa') + '">' + escapeHtml(p.name[lang] || p.name.zh) + '</button>';
+      }).join('');
+
+      // 抽屜選單
+      document.getElementById('drawer-title').textContent = ui.drawerTitle;
+      document.getElementById('drawer-pages-list').innerHTML = state.pages.map(function (p) {
+        const isActive = p.id === page.id;
+        const canDelete = state.pages.length > 1;
+        return (
+          '<div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl border ' + (isActive ? 'bg-blush/35 border-blush text-cocoa' : 'bg-white border-sand text-taupe') + '">' +
+            '<button type="button" data-action="switch-page" data-page-id="' + escapeHtml(p.id) + '" class="flex-1 text-left text-sm font-medium px-1.5 py-1 cursor-pointer truncate">' +
+              (isActive ? '● ' : '') + escapeHtml(p.name[lang] || p.name.zh) +
+            '</button>' +
+            (isEditing ? (
+              '<div class="flex items-center gap-1 shrink-0">' +
+                '<button type="button" data-action="rename-page" data-page-id="' + escapeHtml(p.id) + '" class="px-2 py-1 rounded-full bg-cream hover:bg-sand/60 text-[10px] text-cocoa cursor-pointer">改名</button>' +
+                (canDelete ? '<button type="button" data-action="delete-page" data-page-id="' + escapeHtml(p.id) + '" class="w-6 h-6 rounded-full text-rose-500 hover:bg-rose-50 text-xs flex items-center justify-center cursor-pointer">✕</button>' : '') +
+              '</div>'
+            ) : '') +
+          '</div>'
+        );
+      }).join('');
+
+      // 渲染當前頁面所有區塊
+      const main = document.getElementById('page-sections');
+      main.innerHTML = page.sections
+        .filter(function (s) { return isEditing || s.visible; })
+        .map(function (s, idx) {
+          const realIdx = page.sections.findIndex(function (x) { return x.id === s.id; });
+          const isAlt = idx % 2 === 1;
+          let inner = '';
+          if (s.type === 'menu') inner = renderMenuSection(s, isAlt);
+          else if (s.type === 'info') inner = renderInfoSection(s, isAlt);
+          else inner = renderMediaTextSection(s, isAlt);
+
+          const hiddenBadge = !s.visible
+            ? '<div class="edit-only absolute inset-0 bg-milk/70 backdrop-blur-[1px] z-10 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-cocoa text-milk text-xs font-medium shadow">此區塊目前已隱藏</span></div>'
+            : '';
+
+          return (
+            '<div id="' + escapeHtml(s.id) + '" class="section-wrapper ' + (s.visible ? '' : 'opacity-65') + '">' +
+              renderSectionToolbar(s, realIdx, page.sections.length) +
+              hiddenBadge +
+              inner +
+            '</div>'
+          );
+        })
+        .join('');
+
+      bindInlineEditors();
+    }
+
+    function renderSectionToolbar(s, idx, total) {
+      const isMenu = s.type === 'menu';
+      const isInfo = s.type === 'info';
+      let layoutSelect = '';
+      if (isMenu) {
+        layoutSelect =
+          '<option value="grid-3"' + (s.layoutMode === 'grid-3' ? ' selected' : '') + '>3 欄網格</option>' +
+          '<option value="grid-2"' + (s.layoutMode === 'grid-2' ? ' selected' : '') + '>2 欄網格</option>';
+      } else if (isInfo) {
+        layoutSelect =
+          '<option value="image-right"' + (s.layoutMode === 'image-right' ? ' selected' : '') + '>資訊左・地圖右</option>' +
+          '<option value="image-left"' + (s.layoutMode === 'image-left' ? ' selected' : '') + '>地圖左・資訊右</option>' +
+          '<option value="image-top"' + (s.layoutMode === 'image-top' ? ' selected' : '') + '>上地圖・下資訊</option>';
+      } else {
+        layoutSelect =
+          '<option value="image-left"' + (s.layoutMode === 'image-left' ? ' selected' : '') + '>圖左文右</option>' +
+          '<option value="image-right"' + (s.layoutMode === 'image-right' ? ' selected' : '') + '>文左圖右</option>' +
+          '<option value="image-top"' + (s.layoutMode === 'image-top' ? ' selected' : '') + '>上圖下文</option>' +
+          '<option value="bg-overlay"' + (s.layoutMode === 'bg-overlay' ? ' selected' : '') + '>滿版背景</option>';
+      }
+
+      return (
+        '<div class="edit-only absolute top-3 right-3 z-20 flex flex-wrap items-center gap-1 bg-white/95 backdrop-blur border border-sand rounded-full px-2.5 py-1 shadow-md text-[11px] text-cocoa max-w-[94%]">' +
+          '<span class="font-bold text-taupe pr-1">' + escapeHtml(getTypeLabel(s.type)) + '</span>' +
+          '<button type="button" data-action="open-anchor-modal" data-sec-id="' + escapeHtml(s.id) + '" class="px-2 h-6 rounded-full bg-cream hover:bg-blush/50 border border-sand text-[10px] font-medium text-taupe cursor-pointer whitespace-nowrap">#' + escapeHtml(s.id) + '</button>' +
+          '<button type="button" data-action="move-section" data-idx="' + idx + '" data-dir="-1"' + (idx === 0 ? ' disabled' : '') + ' class="w-6 h-6 rounded-full hover:bg-cream disabled:opacity-30 cursor-pointer">↑</button>' +
+          '<button type="button" data-action="move-section" data-idx="' + idx + '" data-dir="1"' + (idx === total - 1 ? ' disabled' : '') + ' class="w-6 h-6 rounded-full hover:bg-cream disabled:opacity-30 cursor-pointer">↓</button>' +
+          '<select data-action-change="section-prop" data-sec-id="' + escapeHtml(s.id) + '" data-prop="layoutMode" class="px-1.5 py-0.5 rounded-full bg-cream border border-sand text-[11px] focus:outline-none">' + layoutSelect + '</select>' +
+          '<select data-action-change="section-prop" data-sec-id="' + escapeHtml(s.id) + '" data-prop="textAlign" class="px-1.5 py-0.5 rounded-full bg-cream border border-sand text-[11px] focus:outline-none">' +
+            '<option value="left"' + (s.textAlign === 'left' ? ' selected' : '') + '>置左</option>' +
+            '<option value="center"' + (s.textAlign === 'center' ? ' selected' : '') + '>置中</option>' +
+            '<option value="right"' + (s.textAlign === 'right' ? ' selected' : '') + '>置右</option>' +
+          '</select>' +
+          '<button type="button" data-action="toggle-visible" data-sec-id="' + escapeHtml(s.id) + '" class="px-2 h-6 rounded-full hover:bg-cream cursor-pointer">' + (s.visible ? '👁' : '🚫') + '</button>' +
+          '<button type="button" data-action="delete-section" data-sec-id="' + escapeHtml(s.id) + '" class="w-6 h-6 rounded-full text-rose-500 hover:bg-rose-50 cursor-pointer">✕</button>' +
+        '</div>'
+      );
+    }
+
+    function renderElementSlot(s, el, idx, total, isOverlay) {
+      const lang = currentLang;
+      const textVal = (el.text && el.text[lang]) || '';
+      const ui = state.ui[lang];
+      const justifyClass = getJustifyClass(s.textAlign);
+      const shape = el.shape || (el.type === 'badge' || el.type === 'button' ? 'circle' : '2xl');
+      const radiusClass = getRadiusClass(shape);
+
+      const linkBtn = el.type === 'button'
+        ? '<button type="button" data-action="open-link-modal" data-sec-id="' + escapeHtml(s.id) + '" data-idx="' + idx + '" class="px-2 h-5 rounded-full bg-blush/50 hover:bg-blush text-cocoa font-bold flex items-center gap-0.5 cursor-pointer">🔗<span>連結</span></button>'
+        : '';
+
+      const imgBtn = el.type === 'image'
+        ? '<button type="button" data-action="open-img-modal" data-kind="element" data-sec-id="' + escapeHtml(s.id) + '" data-el-id="' + escapeHtml(el.id) + '" class="px-2 h-5 rounded-full bg-cream hover:bg-blush/50 text-taupe font-medium cursor-pointer">📷 ' + escapeHtml(ui.editImgBtn) + '</button>'
+        : '';
+
+      const miniToolbar =
+        '<div class="edit-only flex justify-end mb-1">' +
+          '<div class="inline-flex flex-wrap items-center gap-0.5 bg-white border border-sand rounded-full px-1.5 py-0.5 shadow-sm text-[10px] text-cocoa">' +
+            '<span class="text-muted px-1 hidden sm:inline">' + escapeHtml(getElementTypeName(el.type)) + '</span>' +
+            linkBtn +
+            imgBtn +
+            '<select data-action-change="el-prop" data-sec-id="' + escapeHtml(s.id) + '" data-idx="' + idx + '" data-prop="shape" class="px-1 py-0.5 rounded-full bg-cream border border-sand text-[10px] focus:outline-none">' + getShapeOptions(shape) + '</select>' +
+            '<button type="button" data-action="move-el" data-sec-id="' + escapeHtml(s.id) + '" data-idx="' + idx + '" data-dir="-1"' + (idx === 0 ? ' disabled' : '') + ' class="w-5 h-5 rounded-full hover:bg-cream disabled:opacity-30 flex items-center justify-center cursor-pointer">↑</button>' +
+            '<button type="button" data-action="move-el" data-sec-id="' + escapeHtml(s.id) + '" data-idx="' + idx + '" data-dir="1"' + (idx === total - 1 ? ' disabled' : '') + ' class="w-5 h-5 rounded-full hover:bg-cream disabled:opacity-30 flex items-center justify-center cursor-pointer">↓</button>' +
+            '<button type="button" data-action="delete-el" data-sec-id="' + escapeHtml(s.id) + '" data-idx="' + idx + '" class="w-5 h-5 rounded-full text-rose-500 hover:bg-rose-50 flex items-center justify-center cursor-pointer">✕</button>' +
+          '</div>' +
+        '</div>';
+
+      let contentHtml = '';
+      if (el.type === 'badge') {
+        const badgeStyle = isOverlay ? 'bg-white/20 border-white/30 text-milk' : 'bg-white border-blush text-taupe shadow-sm';
+        contentHtml = '<span class="inline-flex px-3.5 py-1 ' + radiusClass + ' border text-xs font-medium tracking-wider ' + badgeStyle + '" data-sec="' + escapeHtml(s.id) + '" data-el-idx="' + idx + '" ' + ceAttr() + '>' + escapeHtml(textVal) + '</span>';
+      } else if (el.type === 'heading') {
+        const headingSize = s.type === 'hero' ? 'text-3xl sm:text-5xl' : 'text-2xl sm:text-3xl';
+        const headingColor = isOverlay ? 'text-milk' : 'text-cocoa';
+        const boxPad = shape === 'none' || shape === 'lg' || shape === 'circle' ? 'px-4 py-2 bg-white/40 border border-sand/60' : '';
+        contentHtml = '<h2 class="font-serif ' + headingSize + ' font-bold ' + headingColor + ' ' + radiusClass + ' ' + boxPad + ' leading-tight w-full" data-sec="' + escapeHtml(s.id) + '" data-el-idx="' + idx + '" ' + ceAttr() + '>' + escapeHtml(textVal) + '</h2>';
+      } else if (el.type === 'text') {
+        const textColor = isOverlay ? 'text-milk/90' : 'text-taupe';
+        const boxPad = shape === 'none' || shape === 'lg' || shape === 'circle' ? 'px-4 py-2.5 bg-white/40 border border-sand/60' : '';
+        contentHtml = '<p class="text-sm sm:text-base ' + textColor + ' ' + radiusClass + ' ' + boxPad + ' leading-relaxed w-full" data-sec="' + escapeHtml(s.id) + '" data-el-idx="' + idx + '" ' + ceAttr() + '>' + escapeHtml(textVal) + '</p>';
+      } else if (el.type === 'button') {
+        const btnStyle = isOverlay ? 'bg-milk text-cocoa hover:bg-blush' : 'bg-taupe text-milk hover:bg-cocoa';
+        const href = el.href || 'page:menu';
+        const isPageLink = href.startsWith('page:');
+        const targetAttr = (!isEditing && !isPageLink && !href.startsWith('#') && el.openInNewTab) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        const anchorHref = isEditing ? 'javascript:void(0)' : (isPageLink ? '#' : escapeHtml(href));
+        const dataLink = isPageLink ? ' data-page-link="' + escapeHtml(href.slice(5)) + '"' : '';
+        contentHtml = '<div class="flex ' + justifyClass + ' w-full"><a href="' + anchorHref + '"' + dataLink + targetAttr + ' class="px-7 py-3 ' + radiusClass + ' text-sm font-medium shadow-sm transition-all ' + btnStyle + '" data-sec="' + escapeHtml(s.id) + '" data-el-idx="' + idx + '" ' + ceAttr() + '>' + escapeHtml(textVal) + '</a></div>';
+      } else if (el.type === 'image') {
+        const imgUrl = el.image || 'https://placehold.co/800x500/E8D5CC/6E5D55?text=Image';
+        const isCircle = shape === 'circle';
+        const imgWrapClass = isCircle ? 'aspect-square max-w-[260px] mx-auto rounded-full' : 'aspect-video ' + radiusClass;
+        contentHtml =
+          '<div class="relative ' + (isCircle ? 'rounded-full max-w-[276px] mx-auto' : radiusClass) + ' overflow-hidden bg-white border border-sand shadow-sm p-1.5 w-full">' +
+            '<div class="' + imgWrapClass + ' overflow-hidden bg-cream relative">' +
+              '<img src="' + escapeHtml(imgUrl) + '" alt="" class="w-full h-full object-cover" onerror="this.src=\'https://placehold.co/800x500/E8D5CC/6E5D55?text=Image\'" />' +
+              '<div class="edit-only absolute bottom-2 right-2">' +
+                '<button type="button" data-action="open-img-modal" data-kind="element" data-sec-id="' + escapeHtml(s.id) + '" data-el-id="' + escapeHtml(el.id) + '" class="px-3 py-1.5 rounded-full bg-white/95 text-cocoa text-xs font-medium shadow hover:bg-blush transition-all cursor-pointer">📷 ' + escapeHtml(ui.editImgBtn) + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      return '<div class="el-slot w-full">' + miniToolbar + contentHtml + '</div>';
+    }
+
+    function renderMediaTextSection(s, isAlt) {
+      const lang = currentLang;
+      const ui = state.ui[lang];
+      const imgUrl = s.image || 'https://placehold.co/1000x750/E8D5CC/6E5D55?text=Image';
+      const alignClass = getAlignClass(s.textAlign);
+      const isCircle = s.imgRadius === 'circle';
+      const radiusClass = getRadiusClass(s.imgRadius);
+      const aspectClass = isCircle ? 'aspect-square' : getAspectClass(s.imgAspect);
+      const bgClass = isAlt ? 'bg-cream/60 border-y border-sand/70' : '';
+      const elements = s.elements || [];
+      const isOverlay = s.layoutMode === 'bg-overlay';
+
+      const slotsHtml = elements.map(function (el, idx) {
+        return renderElementSlot(s, el, idx, elements.length, isOverlay);
+      }).join('');
+
+      const addElementBtn =
+        '<div class="edit-only w-full pt-2">' +
+          '<button type="button" data-action="open-add-el-modal" data-sec-id="' + escapeHtml(s.id) + '" class="w-full py-2.5 px-4 rounded-2xl border-2 border-dashed ' + (isOverlay ? 'border-white/50 text-milk bg-white/10 hover:bg-white/20' : 'border-taupe/35 text-taupe bg-white/50 hover:bg-white hover:border-taupe') + ' text-xs font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer">' +
+            escapeHtml(ui.addElBtn) + '（小標籤 / 標題 / 內文 / 按鈕 / 圖片）' +
+          '</button>' +
+        '</div>';
+
+      const mainImageBox =
+        '<div class="relative ' + (isCircle ? 'rounded-full max-w-[360px] mx-auto' : radiusClass) + ' overflow-hidden bg-white border border-sand shadow-sm p-2">' +
+          '<div class="' + (isCircle ? 'rounded-full aspect-square' : radiusClass + ' ' + aspectClass) + ' overflow-hidden bg-cream relative">' +
+            '<img src="' + escapeHtml(imgUrl) + '" alt="" class="w-full h-full object-cover" onerror="this.src=\'https://placehold.co/1000x750/E8D5CC/6E5D55?text=Image\'" />' +
+            '<div class="edit-only absolute bottom-3 right-3">' +
+              '<button type="button" data-action="open-img-modal" data-kind="section" data-sec-id="' + escapeHtml(s.id) + '" class="px-3.5 py-2 rounded-full bg-white/95 text-cocoa text-xs font-medium shadow hover:bg-blush transition-all cursor-pointer">📷 ' + escapeHtml(ui.editImgBtn) + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      if (isOverlay) {
+        return (
+          '<section class="relative py-20 sm:py-28 overflow-hidden">' +
+            '<img src="' + escapeHtml(imgUrl) + '" alt="" class="absolute inset-0 w-full h-full object-cover" onerror="this.src=\'https://placehold.co/1200x700/E8D5CC/6E5D55?text=Image\'" />' +
+            '<div class="absolute inset-0 bg-cocoa/55"></div>' +
+            '<div class="edit-only absolute bottom-4 right-4 z-20">' +
+              '<button type="button" data-action="open-img-modal" data-kind="section" data-sec-id="' + escapeHtml(s.id) + '" class="px-4 py-2 rounded-full bg-white/95 text-cocoa text-xs font-medium shadow hover:bg-blush transition-all cursor-pointer">📷 ' + escapeHtml(ui.editImgBtn) + '</button>' +
+            '</div>' +
+            '<div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col ' + alignClass + ' space-y-4">' +
+              slotsHtml + addElementBtn +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      if (s.layoutMode === 'image-top') {
+        return (
+          '<section class="' + bgClass + ' py-16 sm:py-20 pt-20 sm:pt-16">' +
+            '<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">' +
+              mainImageBox +
+              '<div class="flex flex-col ' + alignClass + ' space-y-4 max-w-3xl ' + (s.textAlign === 'center' ? 'mx-auto' : s.textAlign === 'right' ? 'ml-auto' : '') + '">' +
+                slotsHtml + addElementBtn +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      const isImgLeft = s.layoutMode === 'image-left';
+      return (
+        '<section class="' + bgClass + ' py-16 sm:py-20 pt-20 sm:pt-16">' +
+          '<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">' +
+            '<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">' +
+              '<div class="lg:col-span-6 flex flex-col ' + alignClass + ' space-y-4 ' + (isImgLeft ? 'lg:order-2' : 'lg:order-1') + '">' +
+                slotsHtml + addElementBtn +
+              '</div>' +
+              '<div class="lg:col-span-6 ' + (isImgLeft ? 'lg:order-1' : 'lg:order-2') + '">' +
+                mainImageBox +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    function renderMenuSection(s, isAlt) {
+      const lang = currentLang;
+      const ui = state.ui[lang];
+      const badge = (s.content.badge && s.content.badge[lang]) || '';
+      const title = (s.content.title && s.content.title[lang]) || '';
+      const subtitle = (s.content.subtitle && s.content.subtitle[lang]) || '';
+      const alignClass = getAlignClass(s.textAlign);
+      const radiusClass = getRadiusClass(s.imgRadius);
+      const aspectClass = getAspectClass(s.imgAspect);
+      const gridCols = s.layoutMode === 'grid-2' ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
+      const bgClass = isAlt ? 'bg-cream/60 border-y border-sand/70' : '';
+
+      const cardsHtml = state.menuItems.map(function (item, idx) {
+        return (
+          '<article class="menu-card relative bg-white ' + radiusClass + ' overflow-hidden border border-sand shadow-sm flex flex-col">' +
+            '<div class="edit-only absolute top-2.5 right-2.5 z-10 flex items-center gap-1 bg-white/95 backdrop-blur border border-sand rounded-full px-1.5 py-1 shadow">' +
+              '<button type="button" data-action="move-menu" data-idx="' + idx + '" data-dir="-1"' + (idx === 0 ? ' disabled' : '') + ' class="w-6 h-6 rounded-full hover:bg-cream disabled:opacity-30 text-xs cursor-pointer">←</button>' +
+              '<button type="button" data-action="move-menu" data-idx="' + idx + '" data-dir="1"' + (idx === state.menuItems.length - 1 ? ' disabled' : '') + ' class="w-6 h-6 rounded-full hover:bg-cream disabled:opacity-30 text-xs cursor-pointer">→</button>' +
+              '<button type="button" data-action="delete-menu" data-idx="' + idx + '" class="w-6 h-6 rounded-full text-rose-500 hover:bg-rose-50 text-xs cursor-pointer">✕</button>' +
+            '</div>' +
+            '<div class="relative ' + aspectClass + ' overflow-hidden bg-cream">' +
+              '<img src="' + escapeHtml(item.image) + '" alt="" class="menu-img w-full h-full object-cover transition-transform duration-500" onerror="this.src=\'https://placehold.co/800x600/E8D5CC/6E5D55?text=Menu\'" />' +
+              '<div class="edit-only absolute bottom-2.5 right-2.5">' +
+                '<button type="button" data-action="open-img-modal" data-kind="menu" data-menu-id="' + item.id + '" class="px-3 py-1.5 rounded-full bg-white/95 text-cocoa text-xs font-medium shadow hover:bg-blush transition-all cursor-pointer">📷 ' + escapeHtml(ui.editImgBtn) + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="p-6 flex flex-col flex-grow gap-2.5">' +
+              '<div class="flex items-start justify-between gap-3">' +
+                '<h3 class="font-serif text-lg font-bold text-cocoa leading-snug" data-menu-idx="' + idx + '" data-menu-field="name" ' + ceAttr() + '>' + escapeHtml(item.name[lang] || '') + '</h3>' +
+                '<span class="font-round text-base font-bold text-cocoa whitespace-nowrap flex items-center gap-0.5">NT$<span data-menu-idx="' + idx + '" data-menu-field="price" ' + ceAttr() + '>' + escapeHtml(item.price) + '</span></span>' +
+              '</div>' +
+              '<p class="text-sm text-taupe leading-relaxed flex-grow" data-menu-idx="' + idx + '" data-menu-field="desc" ' + ceAttr() + '>' + escapeHtml(item.desc[lang] || '') + '</p>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      const addCardHtml =
+        '<button type="button" data-action="add-menu" class="edit-only min-h-[260px] ' + radiusClass + ' border-2 border-dashed border-taupe/40 bg-white/60 hover:bg-white hover:border-taupe flex flex-col items-center justify-center gap-2 text-taupe hover:text-cocoa transition-all p-6 cursor-pointer">' +
+          '<span class="w-12 h-12 rounded-full bg-cream border border-sand flex items-center justify-center text-2xl font-light">＋</span>' +
+          '<span class="text-sm font-medium">' + escapeHtml(ui.addMenuText) + '</span>' +
+        '</button>';
+
+      return (
+        '<section class="' + bgClass + ' py-16 sm:py-20 pt-20 sm:pt-16">' +
+          '<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">' +
+            '<div class="flex flex-col ' + alignClass + ' max-w-2xl ' + (s.textAlign === 'center' ? 'mx-auto' : s.textAlign === 'right' ? 'ml-auto' : '') + ' mb-10 space-y-2.5">' +
+              '<span class="text-xs tracking-[0.2em] uppercase text-muted font-medium" data-sec-meta="' + escapeHtml(s.id) + '" data-field="badge" ' + ceAttr() + '>' + escapeHtml(badge) + '</span>' +
+              '<h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa" data-sec-meta="' + escapeHtml(s.id) + '" data-field="title" ' + ceAttr() + '>' + escapeHtml(title) + '</h2>' +
+              '<p class="text-sm text-taupe" data-sec-meta="' + escapeHtml(s.id) + '" data-field="subtitle" ' + ceAttr() + '>' + escapeHtml(subtitle) + '</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 ' + gridCols + ' gap-6 sm:gap-8">' +
+              cardsHtml + addCardHtml +
+            '</div>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    function renderInfoSection(s, isAlt) {
+      const lang = currentLang;
+      const store = state.store;
+      const ui = state.ui[lang];
+      const badge = (s.content.badge && s.content.badge[lang]) || '';
+      const title = (s.content.title && s.content.title[lang]) || '';
+      const subtitle = (s.content.subtitle && s.content.subtitle[lang]) || '';
+      const radiusClass = getRadiusClass(s.imgRadius);
+      const bgClass = isAlt ? 'bg-cream/60 border-y border-sand/70' : '';
+      const address = store.address[lang] || store.address.zh;
+      const mapEmbed = 'https://maps.google.com/maps?q=' + encodeURIComponent(address) + '&t=&z=15&ie=UTF8&iwloc=&output=embed';
+      const isImgLeft = s.layoutMode === 'image-left';
+
+      const infoCard =
+        '<div class="bg-white ' + radiusClass + ' p-7 sm:p-10 border border-sand shadow-sm flex flex-col justify-between gap-6">' +
+          '<div class="space-y-2">' +
+            '<span class="text-xs tracking-[0.2em] uppercase text-muted font-medium" data-sec-meta="' + escapeHtml(s.id) + '" data-field="badge" ' + ceAttr() + '>' + escapeHtml(badge) + '</span>' +
+            '<h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa" data-sec-meta="' + escapeHtml(s.id) + '" data-field="title" ' + ceAttr() + '>' + escapeHtml(title) + '</h2>' +
+            '<p class="text-sm text-taupe leading-relaxed" data-sec-meta="' + escapeHtml(s.id) + '" data-field="subtitle" ' + ceAttr() + '>' + escapeHtml(subtitle) + '</p>' +
+          '</div>' +
+          '<div class="space-y-4 text-sm border-t border-sand/70 pt-5">' +
+            '<div class="flex items-start gap-3">' +
+              '<span class="w-8 h-8 rounded-full bg-cream border border-sand flex items-center justify-center shrink-0">🕒</span>' +
+              '<div><p class="text-xs font-medium text-muted">' + escapeHtml(ui.labelHours) + '</p><p class="font-medium text-cocoa text-base mt-0.5" data-info-field="hours" ' + ceAttr() + '>' + escapeHtml(store.hours[lang] || '') + '</p></div>' +
+            '</div>' +
+            '<div class="flex items-start gap-3">' +
+              '<span class="w-8 h-8 rounded-full bg-cream border border-sand flex items-center justify-center shrink-0">📍</span>' +
+              '<div><p class="text-xs font-medium text-muted">' + escapeHtml(ui.labelAddress) + '</p><p class="font-medium text-cocoa text-base mt-0.5" data-info-field="address" ' + ceAttr() + '>' + escapeHtml(address) + '</p></div>' +
+            '</div>' +
+            '<div class="flex items-start gap-3">' +
+              '<span class="w-8 h-8 rounded-full bg-cream border border-sand flex items-center justify-center shrink-0">📞</span>' +
+              '<div><p class="text-xs font-medium text-muted">' + escapeHtml(ui.labelPhone) + '</p><p class="font-medium text-cocoa text-base mt-0.5" data-info-field="phone" ' + ceAttr() + '>' + escapeHtml(store.phone) + '</p></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-2.5 pt-2">' +
+            '<a href="' + escapeHtml(store.mapLink) + '" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-taupe text-milk text-sm font-medium hover:bg-cocoa transition-all">' + escapeHtml(ui.btnMap) + '</a>' +
+            '<a href="' + escapeHtml(store.igLink) + '" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-cream border border-sand text-cocoa text-sm font-medium hover:bg-blush/40 transition-all">Instagram</a>' +
+            '<a href="' + escapeHtml(store.fbLink) + '" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-cream border border-sand text-cocoa text-sm font-medium hover:bg-blush/40 transition-all">Facebook</a>' +
+          '</div>' +
+        '</div>';
+
+      const mapCard =
+        '<div class="bg-white ' + radiusClass + ' p-2.5 border border-sand shadow-sm flex flex-col min-h-[320px]">' +
+          '<iframe title="地圖" class="w-full h-full min-h-[300px] ' + radiusClass + ' border-0 bg-cream" loading="lazy" src="' + escapeHtml(mapEmbed) + '"></iframe>' +
+        '</div>';
+
+      if (s.layoutMode === 'image-top') {
+        return '<section class="' + bgClass + ' py-16 sm:py-20 pt-20 sm:pt-16"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">' + mapCard + infoCard + '</div></section>';
+      }
+
+      return (
+        '<section class="' + bgClass + ' py-16 sm:py-20 pt-20 sm:pt-16">' +
+          '<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">' +
+            '<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">' +
+              '<div class="lg:col-span-6 ' + (isImgLeft ? 'lg:order-2' : 'lg:order-1') + '">' + infoCard + '</div>' +
+              '<div class="lg:col-span-6 ' + (isImgLeft ? 'lg:order-1' : 'lg:order-2') + ' flex flex-col">' + mapCard + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    function bindInlineEditors() {
+      const page = getCurrentPage();
+      document.querySelectorAll('[data-sec][data-el-idx]').forEach(function (el) {
+        el.onblur = function () {
+          const sec = page.sections.find(function (s) { return s.id === el.getAttribute('data-sec'); });
+          const idx = Number(el.getAttribute('data-el-idx'));
+          if (sec && sec.elements && sec.elements[idx] && sec.elements[idx].text) {
+            sec.elements[idx].text[currentLang] = el.textContent.trim();
+            saveState();
+          }
+        };
+      });
+      document.querySelectorAll('[data-sec-meta][data-field]').forEach(function (el) {
+        el.onblur = function () {
+          const sec = page.sections.find(function (s) { return s.id === el.getAttribute('data-sec-meta'); });
+          const field = el.getAttribute('data-field');
+          if (sec && sec.content && sec.content[field]) {
+            sec.content[field][currentLang] = el.textContent.trim();
+            saveState();
+          }
+        };
+      });
+      document.querySelectorAll('[data-menu-idx][data-menu-field]').forEach(function (el) {
+        el.onblur = function () {
+          const idx = Number(el.getAttribute('data-menu-idx'));
+          const field = el.getAttribute('data-menu-field');
+          const item = state.menuItems[idx];
+          if (!item) return;
+          if (field === 'price') item.price = el.textContent.trim();
+          else item[field][currentLang] = el.textContent.trim();
+          saveState();
+        };
+      });
+      document.querySelectorAll('[data-info-field]').forEach(function (el) {
+        el.onblur = function () {
+          const field = el.getAttribute('data-info-field');
+          const val = el.textContent.trim();
+          if (field === 'phone') state.store.phone = val;
+          else state.store[field][currentLang] = val;
+          saveState();
+        };
+      });
+    }
+
+    function getActiveImgObj() {
+      if (!activeImgTarget) return null;
+      const page = getCurrentPage();
+      if (activeImgTarget.kind === 'section') {
+        return page.sections.find(function (s) { return s.id === activeImgTarget.secId; });
+      }
+      if (activeImgTarget.kind === 'element') {
+        const s = page.sections.find(function (x) { return x.id === activeImgTarget.secId; });
+        return s && s.elements ? s.elements.find(function (e) { return e.id === activeImgTarget.elId; }) : null;
+      }
+      return state.menuItems.find(function (m) { return m.id === activeImgTarget.id; });
+    }
+
+    function exportHtml(isProduction) {
+      try {
+        const docClone = document.documentElement.cloneNode(true);
+        const bodyClone = docClone.querySelector('body');
+        if (bodyClone) {
+          bodyClone.classList.remove('is-editing');
+          if (isProduction) {
+            bodyClone.classList.remove('editor-enabled');
+          } else {
+            bodyClone.classList.add('editor-enabled', 'is-editing');
+          }
+        }
+        if (isProduction) {
+          const topBar = docClone.querySelector('#top-editor-bar');
+          if (topBar) topBar.remove();
+        }
+        ['#drawer-backdrop', '#modal-backdrop', '#logo-modal', '#img-modal', '#add-el-modal', '#link-modal', '#anchor-modal', '#reset-modal'].forEach(function (sel) {
+          const el = docClone.querySelector(sel);
+          if (el) el.classList.add('hidden', 'pointer-events-none');
+        });
+        const drawer = docClone.querySelector('#nav-drawer');
+        if (drawer) {
+          drawer.classList.remove('drawer-open');
+          drawer.classList.add('drawer-closed');
+        }
+        const scriptClone = docClone.querySelector('#app-main-script');
+        if (scriptClone) {
+          let code = scriptClone.textContent;
+          code = code.replace(/const IS_EDITOR_ENABLED = (true|false);/, 'const IS_EDITOR_ENABLED = ' + (isProduction ? 'false' : 'true') + ';');
+          const updatedDefault = 'const DEFAULT_STATE = ' + JSON.stringify(state, null, 2) + ';';
+          code = code.replace(/const DEFAULT_STATE = [\s\S]*?\n    \};/, updatedDefault);
+          scriptClone.textContent = code;
+        }
+        const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = isProduction ? 'index.html' : 'index-editor.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(isProduction ? '已下載正式版 index.html（無編輯按鈕）！' : '已下載編輯備份檔 index-editor.html！');
+      } catch (e) {
+        console.error('Export failed', e);
+        showToast('匯出失敗，請稍後再試');
+      }
+    }
+
+    // 統一全域點擊事件委派
+    document.addEventListener('click', function (e) {
+      // 預覽與正式模式：處理按鈕的 page: 跳轉與 # 錨點平滑捲動
+      if (!isEditing) {
+        const pageBtn = e.target.closest('a[data-page-link]');
+        if (pageBtn) {
+          e.preventDefault();
+          switchPage(pageBtn.getAttribute('data-page-link'));
+          return;
+        }
+        const anchorLink = e.target.closest('a[href^="#"]');
+        if (anchorLink) {
+          const href = anchorLink.getAttribute('href');
+          if (href && href.length > 1) {
+            const targetEl = document.querySelector(href);
+            if (targetEl) {
+              e.preventDefault();
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              return;
+            }
+          }
+        }
+      }
+
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+
+      const action = btn.getAttribute('data-action');
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (action === 'open-drawer') {
+        openDrawer();
+      } else if (action === 'close-drawer') {
+        closeDrawer();
+      } else if (action === 'switch-page') {
+        switchPage(btn.getAttribute('data-page-id'));
+      } else if (action === 'add-page') {
+        const newId = 'page-' + Date.now();
+        state.pages.push({
+          id: newId,
+          name: { zh: '新頁面', en: 'New Page', ja: '新しいページ' },
+          sections: [
+            {
+              id: 'sec-new-' + Date.now(),
+              type: 'custom',
+              visible: true,
+              layoutMode: 'image-left',
+              textAlign: 'left',
+              imgRadius: '2xl',
+              imgAspect: '4:3',
+              image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=1000&q=80',
+              elements: [
+                { id: 'el_' + Date.now() + '_h', type: 'heading', shape: '2xl', text: { zh: '新頁面標題', en: 'New Page Heading', ja: '新しいページの見出し' } },
+                { id: 'el_' + Date.now() + '_p', type: 'text', shape: '2xl', text: { zh: '點擊這裡輸入這個頁面的內容，也可以自由新增或刪除格子。', en: 'Click here to edit this page content.', ja: 'クリックしてこのページの内容を編集できます。' } }
+              ]
+            }
+          ]
+        });
+        currentPageId = newId;
+        saveState();
+        closeDrawer();
+        renderAll();
+        showToast('已新增頁面！');
+      } else if (action === 'rename-page') {
+        const pid = btn.getAttribute('data-page-id');
+        const p = state.pages.find(function (x) { return x.id === pid; });
+        if (!p) return;
+        const nextName = window.prompt('請輸入頁面名稱（' + currentLang + '）', p.name[currentLang] || p.name.zh);
+        if (nextName && nextName.trim()) {
+          p.name[currentLang] = nextName.trim();
+          saveState();
+          renderAll();
+          showToast('已更新頁面名稱');
+        }
+      } else if (action === 'delete-page') {
+        if (state.pages.length <= 1) return;
+        const pid = btn.getAttribute('data-page-id');
+        state.pages = state.pages.filter(function (x) { return x.id !== pid; });
+        if (currentPageId === pid) currentPageId = state.pages[0].id;
+        saveState();
+        renderAll();
+        showToast('已刪除該頁面');
+      } else if (action === 'open-logo-modal') {
+        if (!isEditing) return;
+        openModal('logo-modal');
+        document.getElementById('modal-logo-emoji').value = state.logo.type === 'emoji' ? state.logo.value : '';
+        document.getElementById('modal-logo-url').value = (state.logo.type === 'image' && !state.logo.value.startsWith('data:')) ? state.logo.value : '';
+        document.getElementById('modal-logo-shape').value = state.logo.shape || 'rounded-full';
+      } else if (action === 'apply-logo-emoji') {
+        const val = document.getElementById('modal-logo-emoji').value.trim();
+        if (val) {
+          state.logo.type = 'emoji';
+          state.logo.value = val;
+          saveState();
+          closeAllModals();
+          renderLogo();
+          showToast('已更新圖標');
+        }
+      } else if (action === 'apply-logo-url') {
+        const val = document.getElementById('modal-logo-url').value.trim();
+        if (val) {
+          state.logo.type = 'image';
+          state.logo.value = val;
+          saveState();
+          closeAllModals();
+          renderLogo();
+          showToast('已更新 Logo 圖片');
+        }
+      } else if (action === 'toggle-mode') {
+        toggleEditMode();
+      } else if (action === 'change-lang') {
+        changeLanguage(btn.getAttribute('data-lang'));
+      } else if (action === 'export-production') {
+        exportHtml(true);
+      } else if (action === 'export-editor') {
+        exportHtml(false);
+      } else if (action === 'open-reset-modal') {
+        openModal('reset-modal');
+      } else if (action === 'confirm-reset') {
+        state = clone(DEFAULT_STATE);
+        currentPageId = state.pages[0].id;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+        closeAllModals();
+        renderAll();
+        showToast('已重設為預設內容與頁面');
+      } else if (action === 'close-modals') {
+        closeAllModals();
+      } else if (action === 'add-section') {
+        const page = getCurrentPage();
+        page.sections.push({
+          id: 'sec-custom-' + Date.now(),
+          type: 'custom',
+          visible: true,
+          layoutMode: 'image-left',
+          textAlign: 'left',
+          imgRadius: '2xl',
+          imgAspect: '4:3',
+          image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=1000&q=80',
+          elements: [
+            { id: 'el_' + Date.now() + '_1', type: 'badge', shape: 'circle', text: { zh: '季節活動', en: 'SEASONAL', ja: '季節限定' } },
+            { id: 'el_' + Date.now() + '_2', type: 'heading', shape: '2xl', text: { zh: '點擊這裡修改標題', en: 'Click here to edit title', ja: 'クリックしてタイトルを編集' } },
+            { id: 'el_' + Date.now() + '_3', type: 'text', shape: '2xl', text: { zh: '自由區塊，可以隨意點擊修改或使用「＋ 新增格子」擴充。', en: 'Custom section. Click to edit or add blocks below.', ja: 'カスタムセクションです。自由に編集できます。' } },
+            { id: 'el_' + Date.now() + '_4', type: 'button', href: 'page:menu', openInNewTab: false, shape: 'circle', text: { zh: '前往菜單頁', en: 'Go to Menu', ja: 'メニューへ' } }
+          ]
+        });
+        saveState();
+        renderAll();
+        showToast('已新增自訂圖文區塊');
+      } else if (action === 'move-section') {
+        const page = getCurrentPage();
+        const idx = Number(btn.getAttribute('data-idx'));
+        const dir = Number(btn.getAttribute('data-dir'));
+        const target = idx + dir;
+        if (target >= 0 && target < page.sections.length) {
+          const temp = page.sections[idx];
+          page.sections[idx] = page.sections[target];
+          page.sections[target] = temp;
+          saveState();
+          renderAll();
+        }
+      } else if (action === 'toggle-visible') {
+        const page = getCurrentPage();
+        const s = page.sections.find(function (x) { return x.id === btn.getAttribute('data-sec-id'); });
+        if (s) {
+          s.visible = !s.visible;
+          saveState();
+          renderAll();
+        }
+      } else if (action === 'delete-section') {
+        const page = getCurrentPage();
+        page.sections = page.sections.filter(function (x) { return x.id !== btn.getAttribute('data-sec-id'); });
+        saveState();
+        renderAll();
+        showToast('已刪除該區塊');
+      } else if (action === 'move-el') {
+        const page = getCurrentPage();
+        const s = page.sections.find(function (x) { return x.id === btn.getAttribute('data-sec-id'); });
+        const idx = Number(btn.getAttribute('data-idx'));
+        const dir = Number(btn.getAttribute('data-dir'));
+        const target = idx + dir;
+        if (s && s.elements && target >= 0 && target < s.elements.length) {
+          const temp = s.elements[idx];
+          s.elements[idx] = s.elements[target];
+          s.elements[target] = temp;
+          saveState();
+          renderAll();
+        }
+      } else if (action === 'delete-el') {
+        const page = getCurrentPage();
+        const s = page.sections.find(function (x) { return x.id === btn.getAttribute('data-sec-id'); });
+        const idx = Number(btn.getAttribute('data-idx'));
+        if (s && s.elements) {
+          s.elements.splice(idx, 1);
+          saveState();
+          renderAll();
+          showToast('已刪除該格子');
+        }
+      } else if (action === 'open-add-el-modal') {
+        const targetId = btn.getAttribute('data-sec-id');
+        openModal('add-el-modal');
+        addElTargetSectionId = targetId;
+      } else if (action === 'confirm-add-el') {
+        const page = getCurrentPage();
+        const type = btn.getAttribute('data-el-type');
+        const s = page.sections.find(function (x) { return x.id === addElTargetSectionId; });
+        if (!s) return;
+        if (!s.elements) s.elements = [];
+        const newId = 'el_' + Date.now();
+        if (type === 'badge') s.elements.push({ id: newId, type: 'badge', shape: 'circle', text: { zh: '新小標籤', en: 'New Tag', ja: '新しいタグ' } });
+        else if (type === 'heading') s.elements.push({ id: newId, type: 'heading', shape: '2xl', text: { zh: '點擊這裡修改標題', en: 'Click to edit heading', ja: 'クリックして見出しを編集' } });
+        else if (type === 'text') s.elements.push({ id: newId, type: 'text', shape: '2xl', text: { zh: '點擊這裡輸入段落內容。', en: 'Click here to write your text.', ja: 'クリックして文章を入力してください。' } });
+        else if (type === 'button') s.elements.push({ id: newId, type: 'button', href: 'page:menu', openInNewTab: false, shape: 'circle', text: { zh: '按鈕文字', en: 'Button Text', ja: 'ボタンテキスト' } });
+        else if (type === 'image') s.elements.push({ id: newId, type: 'image', shape: '2xl', image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=1000&q=80' });
+        saveState();
+        closeAllModals();
+        renderAll();
+        showToast('已新增「' + getElementTypeName(type) + '」格子');
+      } else if (action === 'open-link-modal') {
+        const page = getCurrentPage();
+        const secId = btn.getAttribute('data-sec-id');
+        const idx = Number(btn.getAttribute('data-idx'));
+        const s = page.sections.find(function (x) { return x.id === secId; });
+        const el = s && s.elements && s.elements[idx];
+        if (!el) return;
+        openModal('link-modal');
+        activeLinkTarget = { secId: secId, idx: idx };
+        document.getElementById('modal-btn-text').value = (el.text && el.text[currentLang]) || '';
+        document.getElementById('modal-btn-href').value = el.href || 'page:menu';
+        document.getElementById('modal-btn-newtab').checked = !!el.openInNewTab;
+
+        document.getElementById('modal-quick-pages').innerHTML = state.pages.map(function (p) {
+          const val = 'page:' + p.id;
+          return '<button type="button" data-action="quick-href" data-href="' + escapeHtml(val) + '" class="px-2.5 py-1 rounded-full bg-blush/35 hover:bg-blush/70 text-[11px] text-cocoa border border-blush cursor-pointer">📄 ' + escapeHtml(p.name[currentLang] || p.name.zh) + '</button>';
+        }).join('');
+
+        document.getElementById('modal-quick-hrefs').innerHTML = page.sections.map(function (sec) {
+          const anchor = '#' + sec.id;
+          return '<button type="button" data-action="quick-href" data-href="' + escapeHtml(anchor) + '" class="px-2.5 py-1 rounded-full bg-cream hover:bg-blush/50 text-[11px] text-taupe border border-sand cursor-pointer">' + escapeHtml(anchor) + '（' + escapeHtml(getSectionDisplayLabel(sec)) + '）</button>';
+        }).join('');
+      } else if (action === 'quick-href') {
+        document.getElementById('modal-btn-href').value = btn.getAttribute('data-href');
+        document.getElementById('modal-btn-newtab').checked = false;
+      } else if (action === 'save-link') {
+        if (!activeLinkTarget) return;
+        const page = getCurrentPage();
+        const s = page.sections.find(function (x) { return x.id === activeLinkTarget.secId; });
+        const el = s && s.elements && s.elements[activeLinkTarget.idx];
+        if (!el) return;
+        const newText = document.getElementById('modal-btn-text').value.trim();
+        const newHref = document.getElementById('modal-btn-href').value.trim() || 'page:menu';
+        const newTab = document.getElementById('modal-btn-newtab').checked;
+        if (!el.text) el.text = {};
+        if (newText) el.text[currentLang] = newText;
+        el.href = newHref;
+        el.openInNewTab = newTab;
+        saveState();
+        closeAllModals();
+        renderAll();
+        showToast('已更新按鈕連結與文字');
+      } else if (action === 'open-anchor-modal') {
+        const page = getCurrentPage();
+        const secId = btn.getAttribute('data-sec-id');
+        const s = page.sections.find(function (x) { return x.id === secId; });
+        if (!s) return;
+        openModal('anchor-modal');
+        activeAnchorSectionId = secId;
+        document.getElementById('modal-anchor-input').value = s.id;
+      } else if (action === 'save-anchor') {
+        if (!activeAnchorSectionId) return;
+        const page = getCurrentPage();
+        const s = page.sections.find(function (x) { return x.id === activeAnchorSectionId; });
+        if (!s) return;
+        const rawInput = document.getElementById('modal-anchor-input').value;
+        const errEl = document.getElementById('modal-anchor-error');
+        const slug = sanitizeAnchorSlug(rawInput);
+
+        if (!slug) {
+          errEl.textContent = '請輸入有效的小寫英文、數字或連字號（不能為空）。';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const duplicate = page.sections.some(function (x) { return x.id === slug && x !== s; });
+        if (duplicate) {
+          errEl.textContent = '錨點 #' + slug + ' 已被本頁其他區塊使用。';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const oldAnchor = '#' + s.id;
+        const newAnchor = '#' + slug;
+        s.id = slug;
+        page.sections.forEach(function (sec) {
+          if (sec.elements) {
+            sec.elements.forEach(function (el) {
+              if (el.type === 'button' && el.href === oldAnchor) el.href = newAnchor;
+            });
+          }
+        });
+        saveState();
+        closeAllModals();
+        renderAll();
+        showToast('已更新區塊錨點為 ' + newAnchor);
+      } else if (action === 'open-img-modal') {
+        const target = {
+          kind: btn.getAttribute('data-kind'),
+          secId: btn.getAttribute('data-sec-id'),
+          elId: btn.getAttribute('data-el-id'),
+          id: Number(btn.getAttribute('data-menu-id'))
+        };
+        openModal('img-modal');
+        activeImgTarget = target;
+        const targetObj = getActiveImgObj();
+        if (!targetObj) return;
+        document.getElementById('modal-img-url').value = targetObj.image && !targetObj.image.startsWith('data:') ? targetObj.image : '';
+        document.getElementById('modal-presets').innerHTML = IMAGE_PRESETS.map(function (p) {
+          return (
+            '<button type="button" data-action="apply-preset" data-url="' + escapeHtml(p.url) + '" class="group flex flex-col items-center gap-1 cursor-pointer">' +
+              '<img src="' + escapeHtml(p.url) + '" alt="' + escapeHtml(p.label) + '" class="w-full aspect-square object-cover rounded-xl border border-sand group-hover:border-taupe" />' +
+              '<span class="text-[10px] text-taupe">' + escapeHtml(p.label) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+        const styleControls = document.getElementById('modal-style-controls');
+        if (target.kind === 'section') {
+          styleControls.classList.remove('hidden');
+          document.getElementById('modal-img-radius').value = targetObj.imgRadius || '2xl';
+          document.getElementById('modal-img-aspect').value = targetObj.imgAspect || '4:3';
+        } else {
+          styleControls.classList.add('hidden');
+        }
+      } else if (action === 'apply-img-url') {
+        const url = document.getElementById('modal-img-url').value.trim();
+        const obj = getActiveImgObj();
+        if (obj && url) {
+          obj.image = url;
+          saveState();
+          closeAllModals();
+          renderAll();
+          showToast('已更新圖片網址');
+        }
+      } else if (action === 'apply-preset') {
+        const obj = getActiveImgObj();
+        if (obj) {
+          obj.image = btn.getAttribute('data-url');
+          saveState();
+          closeAllModals();
+          renderAll();
+          showToast('已套用預設圖片');
+        }
+      } else if (action === 'move-menu') {
+        const idx = Number(btn.getAttribute('data-idx'));
+        const dir = Number(btn.getAttribute('data-dir'));
+        const target = idx + dir;
+        if (target >= 0 && target < state.menuItems.length) {
+          const temp = state.menuItems[idx];
+          state.menuItems[idx] = state.menuItems[target];
+          state.menuItems[target] = temp;
+          saveState();
+          renderAll();
+        }
+      } else if (action === 'add-menu') {
+        state.menuItems.push({
+          id: Date.now(),
+          price: '90',
+          image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80',
+          name: { zh: '新冰品名稱', en: 'New Ice Dessert', ja: '新メニュー名' },
+          desc: { zh: '點擊這裡輸入簡短口味介紹。', en: 'Click here to add a short description.', ja: 'クリックして説明を入力してください。' }
+        });
+        saveState();
+        renderAll();
+        showToast('已新增一張菜單卡片！');
+      } else if (action === 'delete-menu') {
+        state.menuItems.splice(Number(btn.getAttribute('data-idx')), 1);
+        saveState();
+        renderAll();
+        showToast('已刪除該菜單品項');
+      }
+    });
+
+    // 統一全域變更事件委派
+    document.addEventListener('change', function (e) {
+      const target = e.target;
+      if (target.id === 'modal-logo-file') {
+        const file = target.files && target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          state.logo.type = 'image';
+          state.logo.value = ev.target.result;
+          saveState();
+          closeAllModals();
+          renderLogo();
+          showToast('已上傳並更新 Logo');
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      if (target.id === 'modal-img-file') {
+        const file = target.files && target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const obj = getActiveImgObj();
+          if (obj) {
+            obj.image = ev.target.result;
+            saveState();
+            closeAllModals();
+            renderAll();
+            showToast('已上傳並更新圖片');
+          }
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      const act = target.getAttribute('data-action-change');
+      if (!act) return;
+
+      if (act === 'logo-shape') {
+        state.logo.shape = target.value;
+        saveState();
+        renderLogo();
+      } else if (act === 'section-prop') {
+        const page = getCurrentPage();
+        const s = page.sections.find(function (x) { return x.id === target.getAttribute('data-sec-id'); });
+        if (s) {
+          s[target.getAttribute('data-prop')] = target.value;
+          saveState();
+          renderAll();
+        }
+      } else if (act === 'el-prop') {
+        const page = getCurrentPage();
+        const s = page.sections.find(function (x) { return x.id === target.getAttribute('data-sec-id'); });
+        const idx = Number(target.getAttribute('data-idx'));
+        if (s && s.elements && s.elements[idx]) {
+          s.elements[idx][target.getAttribute('data-prop')] = target.value;
+          saveState();
+          renderAll();
+        }
+      } else if (act === 'img-style') {
+        const obj = getActiveImgObj();
+        if (obj) {
+          obj[target.getAttribute('data-prop')] = target.value;
+          saveState();
+          renderAll();
+        }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', function () {
+      changeLanguage(currentLang);
+    });
+  </script>
+</body>
+</html>
